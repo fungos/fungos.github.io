@@ -11,6 +11,9 @@
         <loc>https://fungos.github.io/categories/</loc>
     </url>
     <url>
+        <loc>https://fungos.github.io/categories/ai/</loc>
+    </url>
+    <url>
         <loc>https://fungos.github.io/categories/gamedev/</loc>
     </url>
     <url>
@@ -31,11 +34,21 @@
         <loc>https://fungos.github.io/page/1/</loc>
     </url>
     <url>
+        <loc>https://fungos.github.io/retrospective-on-ai-2026/</loc>
+        <lastmod>2026-12-01</lastmod>
+    </url>
+    <url>
         <loc>https://fungos.github.io/rust-windows-vscode/</loc>
         <lastmod>2017-08-12</lastmod>
     </url>
     <url>
         <loc>https://fungos.github.io/tags/</loc>
+    </url>
+    <url>
+        <loc>https://fungos.github.io/tags/agents/</loc>
+    </url>
+    <url>
+        <loc>https://fungos.github.io/tags/ai/</loc>
     </url>
     <url>
         <loc>https://fungos.github.io/tags/c-c/</loc>

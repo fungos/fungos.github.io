@@ -1,29 +1,64 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
-    <channel>
-      <title>fungos&#x27; home</title>
-      <link>https://fungos.github.io</link>
-      <description>:shrug:</description>
-      <generator>Zola</generator>
-      <language>en</language>
-      <atom:link href="https://fungos.github.io/rss.xml" rel="self" type="application/rss+xml"/>
-      <lastBuildDate>Wed, 11 Dec 2019 00:00:00 +0000</lastBuildDate>
-      <item>
-          <title>A deep dive with Dolphin</title>
-          <pubDate>Wed, 11 Dec 2019 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://fungos.github.io/dolphin-deep-dive/</link>
-          <guid>https://fungos.github.io/dolphin-deep-dive/</guid>
-          <description xml:base="https://fungos.github.io/dolphin-deep-dive/">&lt;p&gt;or, how systemd broke my file manager.&lt;&#x2F;p&gt;
+<feed xmlns="http://www.w3.org/2005/Atom" xml:lang="en">
+    <title>fungos&#x27; home</title>
+    <subtitle>a bit of anything</subtitle>
+    <link rel="self" type="application/atom+xml" href="https://fungos.github.io/atom.xml"/>
+    <link rel="alternate" type="text/html" href="https://fungos.github.io"/>
+    <generator uri="https://www.getzola.org/">Zola</generator>
+    <updated>2026-12-01T00:00:00+00:00</updated>
+    <id>https://fungos.github.io/atom.xml</id>
+    <entry xml:lang="en">
+        <title>Retrospective on AI for Personal Coding</title>
+        <published>2026-12-01T00:00:00+00:00</published>
+        <updated>2026-12-01T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://fungos.github.io/retrospective-on-ai-2026/"/>
+        <id>https://fungos.github.io/retrospective-on-ai-2026/</id>
+        
+        <summary type="html">&lt;h3 id=&quot;tl-dr&quot;&gt;TL;DR&lt;&#x2F;h3&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;strong&gt;Cost:&lt;&#x2F;strong&gt; $71 for the whole year — $36 for the yearly &lt;em&gt;Z.AI&lt;&#x2F;em&gt; Code-Lite plan and $35 of &lt;em&gt;DeepSeek&lt;&#x2F;em&gt; API.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Shipped:&lt;&#x2F;strong&gt; two Android apps (Rust + Flutter) customized for my family&#x27;s needs and used multiple times a day, a ton of web tools, and less time spent managing my personal infra and services.&lt;&#x2F;li&gt;
+&lt;li&gt;&lt;strong&gt;Unlocked:&lt;&#x2F;strong&gt; a long-frozen project that finally came back to life, and an entirely new big project for fun and experimentation — things I would not even think about anymore a year ago.&lt;&#x2F;li&gt;
+&lt;&#x2F;ul&gt;
+</summary>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>A deep dive with Dolphin</title>
+        <published>2019-12-11T00:00:00+00:00</published>
+        <updated>2019-12-11T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://fungos.github.io/dolphin-deep-dive/"/>
+        <id>https://fungos.github.io/dolphin-deep-dive/</id>
+        
+        <content type="html" xml:base="https://fungos.github.io/dolphin-deep-dive/">&lt;p&gt;or, how systemd broke my file manager.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;tl-dr&quot;&gt;TL;DR&lt;&#x2F;h3&gt;
-&lt;p&gt;&lt;em&gt;Systemd&lt;&#x2F;em&gt; broke my file manager and I lost about 4 hours investigating it. But I suffered less than
-if I was using Windows. Jump to the &lt;a href=&quot;https:&#x2F;&#x2F;fungos.github.io&#x2F;dolphin-deep-dive&#x2F;#conclusion&quot;&gt;conclusion&lt;&#x2F;a&gt; to see why.&lt;&#x2F;p&gt;
+&lt;p&gt;This post documents &lt;em&gt;my deep dive&lt;&#x2F;em&gt; into debugging a frustrating issue with &lt;em&gt;KDE Dolphin&#x27;s&lt;&#x2F;em&gt; startup
+delay, caused by a kernel incompatibility with an upgraded &lt;em&gt;systemd&lt;&#x2F;em&gt;. Here is how I identified the
+issue and resolved it.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;a-bit-about-my-linux-background&quot;&gt;A bit about my linux background&lt;&#x2F;h3&gt;
 &lt;p&gt;I&#x27;m a long time linux desktop user (since 1998) and other than a few times where I did adventure into
 linux internals (for learning, programming or for fun), I can&#x27;t remember the last time I actually had to
 do it to solve anything.&lt;&#x2F;p&gt;
-&lt;p&gt;I did have moments where I had fun tuning my system for no sensible reason, including custom configured
-kernels with minor personal patches here and there. I also did have my Gentoo years where everything was
+&lt;p&gt;I did have moments where I had fun tuning my system for no sensible reason, including custom-configured
+kernels with minor personal patches here and there. I also had my Gentoo years where everything was
 statically built with custom compiler flags and tweaks for &quot;performance&quot;.&lt;&#x2F;p&gt;
 &lt;p&gt;As a system administrator, I did maintain some servers (as work and at home). But maybe in the last 10
 years my adventures on linux land where basically as a desktop user and the very few times where I needed
@@ -39,7 +74,7 @@ developer. ¯\_(ツ)_&#x2F;¯&lt;&#x2F;p&gt;
 &lt;p&gt;I decided to write this post to myself and to document my steps investigating a problem that have been
 occurring to me in the last few weeks, which I&#x27;ve been delaying to check. After reading the
 &lt;a href=&quot;https:&#x2F;&#x2F;randomascii.wordpress.com&#x2F;2019&#x2F;12&#x2F;08&#x2F;on2-again-now-in-wmi&#x2F;&quot;&gt;O(n^2), again, now in WMI&lt;&#x2F;a&gt; post
-by &lt;strong&gt;Bruce Dawson&lt;&#x2F;strong&gt; on how he investigated and found the reason of multi-minute delays on his workstation,
+by &lt;strong&gt;Bruce Dawson&lt;&#x2F;strong&gt; on how he investigated and found the reason for multi-minute delays on his workstation,
 I thought &quot;why not try the same with my issue and see where this takes me? It could be interesting...&quot;.
 Here is it, and I hope it is.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
@@ -106,10 +141,10 @@ Let&#x27;s see what &lt;code&gt;strace&lt;&#x2F;code&gt; has to say about it:&lt
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;futex&lt;&#x2F;span&gt;&lt;span&gt;(0x55e72722ac90, FUTEX_WAIT_PRIVATE, 0, NULL^C) = &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;?&lt;&#x2F;span&gt;&lt;span&gt; ERESTARTSYS (To be restarted if SA_RESTART is set)
 &lt;&#x2F;span&gt;&lt;span&gt;&amp;lt;delay, &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;ctrl+c&lt;&#x2F;span&gt;&lt;span&gt;&amp;gt;
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;This show us that we&#x27;re waiting for something.
+&lt;p&gt;This shows us that we&#x27;re waiting for something.
 Most of the output shows some communication happening between user-space and kernel-space, which could be &lt;em&gt;dbus&lt;&#x2F;em&gt; working.
 &lt;em&gt;futex&lt;&#x2F;em&gt; is a syscall for user space lock used for shared-memory synchronization, &lt;em&gt;IPC&lt;&#x2F;em&gt;, etc.&lt;&#x2F;p&gt;
-&lt;p&gt;Alright, so it is time to grab that backtrace. Lets launch within &lt;em&gt;GDB&lt;&#x2F;em&gt; and see what we can get from it. It may give some further hints at
+&lt;p&gt;Alright, so it is time to grab that backtrace. Let&#x27;s launch within &lt;em&gt;GDB&lt;&#x2F;em&gt; and see what we can get from it. It may give some further hints at
 what exactly it is waiting for:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;➜  ~&lt;&#x2F;span&gt;&lt;span&gt; gdb dolphin
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;GNU&lt;&#x2F;span&gt;&lt;span&gt; gdb (GDB) &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;8.3.1
@@ -178,7 +213,7 @@ looked fine and working.&lt;&#x2F;p&gt;
 &lt;p&gt;My next step would be to try to have more information on the stack trace and if I was lucky it could
 tell me at least which kind of device I was having problem with.&lt;&#x2F;p&gt;
 &lt;p&gt;I looked around my distro for KDE&#x27;s debug symbols and couldn&#x27;t find where or if they are available.
-Luckily linux, &lt;em&gt;KDE&lt;&#x2F;em&gt;, &lt;em&gt;Qt&lt;&#x2F;em&gt;, etc. are open source, it would &lt;em&gt;only&lt;&#x2F;em&gt; need to get to build it myself. :)&lt;&#x2F;p&gt;
+Luckily &lt;em&gt;Linux&lt;&#x2F;em&gt;, &lt;em&gt;KDE&lt;&#x2F;em&gt;, &lt;em&gt;Qt&lt;&#x2F;em&gt;, etc. are open source, it would &lt;em&gt;only&lt;&#x2F;em&gt; need to get to build it myself. :)&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;intermission-c-and-c-build-systems-trauma&quot;&gt;Intermission: C and C++ build systems trauma&lt;&#x2F;h2&gt;
 &lt;p&gt;At this moment I was cold sweating and thinking where this would take me and if it wouldn&#x27;t be better
 to turn back and accept that one minute loading was my new reality until... the next update?&lt;&#x2F;p&gt;
@@ -187,14 +222,14 @@ port up-to-date &lt;strong&gt;on linux&lt;&#x2F;strong&gt; and failed miserably.
 migrated in recent versions to an even worse thing called &lt;em&gt;Meson&lt;&#x2F;em&gt;. Which basically made everything
 way more complicated than the normal C build system story already is.&lt;&#x2F;p&gt;
 &lt;p&gt;Logically, if building &lt;em&gt;GTK&lt;&#x2F;em&gt; was hard then building an entire desktop environment like &lt;em&gt;KDE&lt;&#x2F;em&gt; would
-be a lot harder right?&lt;&#x2F;p&gt;
+be a lot harder, right?&lt;&#x2F;p&gt;
 &lt;p&gt;Luckily the people at &lt;em&gt;KDE&lt;&#x2F;em&gt; (and &lt;em&gt;Qt&lt;&#x2F;em&gt;) decided to use &lt;em&gt;CMake&lt;&#x2F;em&gt; as their build system and did a nice
 bootstrap setup. It is not perfect and other than a minor &lt;em&gt;perl&lt;&#x2F;em&gt; hiccup, everything worked like a charm!&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;If you&#x27;re curious, check the &lt;em&gt;KDE&lt;&#x2F;em&gt; &lt;a href=&quot;https:&#x2F;&#x2F;community.kde.org&#x2F;Get_Involved&#x2F;development#One-time_setup:_your_development_environment&quot;&gt;build instructions&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;Seriously, &lt;em&gt;CMake&lt;&#x2F;em&gt; is not perfect but if you don&#x27;t use it you&#x27;re making things worse for &lt;strong&gt;everyone&lt;&#x2F;strong&gt;.&lt;&#x2F;p&gt;
-&lt;p&gt;The build itself was long (I believe about ~1h as I didn&#x27;t time it) to get &lt;code&gt;dolphin&lt;&#x2F;code&gt; and &lt;code&gt;kio&lt;&#x2F;code&gt; ready.&lt;&#x2F;p&gt;
+&lt;p&gt;The build itself was long (I believe approximately one hour as I didn&#x27;t time it) to get &lt;code&gt;dolphin&lt;&#x2F;code&gt; and &lt;code&gt;kio&lt;&#x2F;code&gt; ready.&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;debug-symbols-the-solution&quot;&gt;Debug symbols, the solution?&lt;&#x2F;h2&gt;
 &lt;p&gt;With a freshly build &lt;em&gt;Dolphin&lt;&#x2F;em&gt; with debug symbols ready, what can &lt;em&gt;GDB&lt;&#x2F;em&gt; reveal?&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;➜  ~&lt;&#x2F;span&gt;&lt;span&gt; source &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;~&lt;&#x2F;span&gt;&lt;span&gt;&#x2F;kde&#x2F;build&#x2F;kio&#x2F;prefix.sh
@@ -250,8 +285,8 @@ bootstrap setup. It is not perfect and other than a minor &lt;em&gt;perl&lt;&#x2
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#65737e;&quot;&gt;#29 0x000055555555517b in main (argc=1, argv=0x7fffffffdcf8) at &#x2F;home&#x2F;fungos&#x2F;kde&#x2F;build&#x2F;dolphin&#x2F;src&#x2F;dolphin_dummy.cpp:3
 &lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;gdb&lt;&#x2F;span&gt;&lt;span&gt;) 
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;Now we have a nice stack. This reveals a lot of stuff we missed in the first try, mostly are uninsteresting details.
-The real nice thing there is that now we know &lt;em&gt;which&lt;&#x2F;em&gt; device is being queried via &lt;em&gt;dbus&lt;&#x2F;em&gt;, which is...&lt;em&gt;UPower&lt;&#x2F;em&gt;?
+&lt;p&gt;Now we have a nice stack. This reveals a lot of stuff we missed in the first try, mostly are uninteresting details.
+The really nice thing there is that now we know &lt;em&gt;which&lt;&#x2F;em&gt; device is being queried via &lt;em&gt;dbus&lt;&#x2F;em&gt;, which is...&lt;em&gt;UPower&lt;&#x2F;em&gt;?
 Wait, what is happening here? &lt;strong&gt;WHY&lt;&#x2F;strong&gt; &lt;em&gt;Dolphin&lt;&#x2F;em&gt; would try to query some &lt;em&gt;power&lt;&#x2F;em&gt; related device white querying
 up storage stuff?&lt;&#x2F;p&gt;
 &lt;p&gt;Let&#x27;s take a step back.
@@ -259,7 +294,7 @@ We never asked ourselves what is this &lt;em&gt;Solid&lt;&#x2F;em&gt; thing. Sea
 on &lt;em&gt;KDE TechBase&lt;&#x2F;em&gt; wiki. That page explains that &lt;em&gt;Solid&lt;&#x2F;em&gt; is a kind of &lt;em&gt;Hardware Discovery Layer&lt;&#x2F;em&gt; and
 some features it provides is &lt;em&gt;Listing Devices&lt;&#x2F;em&gt;. In this page there is a tutorial on how your program
 can use it, but mostly important, there is information about a &lt;code&gt;solid-hardware&lt;&#x2F;code&gt; tool to use on command line.&lt;&#x2F;p&gt;
-&lt;p&gt;Lets try it:&lt;&#x2F;p&gt;
+&lt;p&gt;Let&#x27;s try it:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;➜  ~&lt;&#x2F;span&gt;&lt;span&gt; solid-hardware list
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;Object::connect:&lt;&#x2F;span&gt;&lt;span&gt; No such signal QDBusAbstractInterface::DeviceAdded(QString)
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;Object::connect:&lt;&#x2F;span&gt;&lt;span&gt; No such signal QDBusAbstractInterface::DeviceRemoved(QString)
@@ -272,7 +307,7 @@ Surely it had the exact same delay as &lt;em&gt;Dolphin&lt;&#x2F;em&gt; before a
 I got the same output messages about unknown signals and a new interesting error about &lt;em&gt;UPower dbus&lt;&#x2F;em&gt;
 timeout error.&lt;&#x2F;p&gt;
 &lt;p&gt;Checking again the stack trace we see that &lt;em&gt;Solid&lt;&#x2F;em&gt; device manager frontend will request to &lt;code&gt;loadBackends()&lt;&#x2F;code&gt;
-in &lt;code&gt;ManagerBasePrivate&lt;&#x2F;code&gt;, which in turn &lt;a href=&quot;https:&#x2F;&#x2F;cgit.kde.org&#x2F;solid.git&#x2F;tree&#x2F;src&#x2F;solid&#x2F;devices&#x2F;managerbase.cpp?id=e33da0b273312877770d14ee9b6906acfacba8d0#n65&quot;&gt;process all kind of backends&lt;&#x2F;a&gt;
+in &lt;code&gt;ManagerBasePrivate&lt;&#x2F;code&gt;, which in turn &lt;a href=&quot;https:&#x2F;&#x2F;cgit.kde.org&#x2F;solid.git&#x2F;tree&#x2F;src&#x2F;solid&#x2F;devices&#x2F;managerbase.cpp?id=e33da0b273312877770d14ee9b6906acfacba8d0#n65&quot;&gt;processes all kinds of backends&lt;&#x2F;a&gt;
 indiscriminately as it is agnostic about its clients intentions.&lt;&#x2F;p&gt;
 &lt;p&gt;Now we know that:&lt;&#x2F;p&gt;
 &lt;ol&gt;
@@ -294,7 +329,7 @@ waking up things.&lt;&#x2F;p&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;
 &lt;&#x2F;span&gt;&lt;span&gt;(&lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;upower:6427&lt;&#x2F;span&gt;&lt;span&gt;): UPower-WARNING **: 22:22:36.230: Cannot connect to upowerd: Error calling StartServiceByName for org.freedesktop.UPower: Failed to activate service &amp;#39;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;org.freedesktop.UPower&lt;&#x2F;span&gt;&lt;span&gt;&amp;#39;: timed out (service_start_timeout=25000ms)
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;Sure. So &lt;em&gt;upowerd&lt;&#x2F;em&gt; daemon is unreachable for some reason. If we ask &lt;em&gt;systemd&lt;&#x2F;em&gt; to start it:&lt;&#x2F;p&gt;
+&lt;p&gt;Sure. So the &lt;em&gt;upowerd&lt;&#x2F;em&gt; daemon is unreachable for some reason. If we ask &lt;em&gt;systemd&lt;&#x2F;em&gt; to start it:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;bash&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-bash &quot;&gt;&lt;code class=&quot;language-bash&quot; data-lang=&quot;bash&quot;&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;➜  ~&lt;&#x2F;span&gt;&lt;span&gt; sudo systemctl start upower
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;Job&lt;&#x2F;span&gt;&lt;span&gt; for upower.service failed because the control process exited with error code.
 &lt;&#x2F;span&gt;&lt;span style=&quot;color:#bf616a;&quot;&gt;See &lt;&#x2F;span&gt;&lt;span&gt;&amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;systemctl status upower.service&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot; and &amp;quot;&lt;&#x2F;span&gt;&lt;span style=&quot;color:#a3be8c;&quot;&gt;journalctl -xe&lt;&#x2F;span&gt;&lt;span&gt;&amp;quot; for details.
@@ -320,7 +355,7 @@ the issue I was having.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;conclusion&quot;&gt;Conclusion&lt;&#x2F;h3&gt;
 &lt;p&gt;A &lt;em&gt;systemd&lt;&#x2F;em&gt; &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;systemd&#x2F;systemd&#x2F;blob&#x2F;v243&#x2F;README#L77&quot;&gt;change&lt;&#x2F;a&gt; that makes use of a kernel
 feature unsupported on my kernel &lt;code&gt;4.9.202&lt;&#x2F;code&gt; broke my file manager.&lt;&#x2F;p&gt;
-&lt;p&gt;Manjaro delivered a &lt;em&gt;systemd&lt;&#x2F;em&gt; upgrade without &lt;strong&gt;enforcing&lt;&#x2F;strong&gt; a minimal kernel version.
+&lt;p&gt;Manjaro delivered a &lt;em&gt;systemd&lt;&#x2F;em&gt; upgrade without &lt;strong&gt;enforcing&lt;&#x2F;strong&gt; the minimal kernel version required.
 In Manjaro defense, they clearly stated this on their changelog, but we shouldn&#x27;t expect people to
 read it.&lt;&#x2F;p&gt;
 &lt;p&gt;This made me realize that I really need to update my kernel as it is 2 years old already.
@@ -329,15 +364,26 @@ And, that I have a lot less issues with linux than with Windows on my daily work
 &lt;h3 id=&quot;epilogue-5-minutes-later&quot;&gt;Epilogue (...5 minutes later)&lt;&#x2F;h3&gt;
 &lt;p&gt;... and it is done. After all this I&#x27;m up and running on &lt;code&gt;5.4&lt;&#x2F;code&gt; and most importantly, &lt;em&gt;Dolphin&lt;&#x2F;em&gt; is
 alive.&lt;&#x2F;p&gt;
-</description>
-      </item>
-      <item>
-          <title>cr.h: A Simple C Hot Reload Header-only Library</title>
-          <pubDate>Mon, 20 Nov 2017 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://fungos.github.io/cr-simple-c-hot-reload/</link>
-          <guid>https://fungos.github.io/cr-simple-c-hot-reload/</guid>
-          <description xml:base="https://fungos.github.io/cr-simple-c-hot-reload/">&lt;p&gt;Recently I&#x27;ve been back to hobby coding simple C stuff, and one project that I&#x27;m doing with a friend tries to simple emulate some old game. The idea is really basic, but we want to do it in the C-style without over engineering or losing track of the hobby feeling.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>cr.h: A Simple C Hot Reload Header-only Library</title>
+        <published>2017-11-20T00:00:00+00:00</published>
+        <updated>2017-11-20T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://fungos.github.io/cr-simple-c-hot-reload/"/>
+        <id>https://fungos.github.io/cr-simple-c-hot-reload/</id>
+        
+        <content type="html" xml:base="https://fungos.github.io/cr-simple-c-hot-reload/">&lt;p&gt;Recently I&#x27;ve been back to hobby coding simple C stuff, and one project that I&#x27;m doing with a friend tries to simply emulate some old game. The idea is really basic, but we want to do it in the C-style without over engineering or losing track of the hobby feeling.&lt;&#x2F;p&gt;
 &lt;p&gt;But! It is really hard to not care at least a bit, even if it is just hobby stuff. I got literally side-tracked at one point and here I describe why and the resulting product of this.&lt;&#x2F;p&gt;
 &lt;p&gt;&lt;img src=&quot;https:&#x2F;&#x2F;camo.githubusercontent.com&#x2F;08a269b19513df8325a177ff96e4e387f36b5bbf&#x2F;68747470733a2f2f692e696d6775722e636f6d2f4e7136733047502e676966&quot; alt=&quot;ImGui with cr.h&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;the-problem&quot;&gt;The &quot;Problem&quot;&lt;&#x2F;h2&gt;
@@ -359,11 +405,11 @@ Independent of which way we decided to go with, I had already some expectations 
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;the-options&quot;&gt;The &quot;Options&quot;&lt;&#x2F;h2&gt;
 &lt;p&gt;I&#x27;ve checked some scripting languages and none of them fit most of the listed requirements. The better ones are slow or complex and the faster ones (as Lua) have annoying syntax. I mostly based my evaluation on &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;r-lyeh&#x2F;scriptorium&quot;&gt;this&lt;&#x2F;a&gt; very nice listing with some benchmarks and code samples.&lt;&#x2F;p&gt;
-&lt;p&gt;In the other hand, creating a kind of C script is not that simple, it requires much more code to achieve something usable than integrating some ready-to-use scripting language. There is a bunch of libraries and tools that can help, like embedding a simple compiler as &lt;a href=&quot;https:&#x2F;&#x2F;bellard.org&#x2F;tcc&#x2F;&quot;&gt;TCC&lt;&#x2F;a&gt; or one complex as &lt;a href=&quot;https:&#x2F;&#x2F;clang.llvm.org&#x2F;docs&#x2F;Tooling.html&quot;&gt;libclang&#x2F;libtooling&lt;&#x2F;a&gt;, or even maybe something that already embedded the compiler for us, as &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;anael-seghezzi&#x2F;CToy&quot;&gt;C-Toy&lt;&#x2F;a&gt; or &lt;a href=&quot;https:&#x2F;&#x2F;root.cern.ch&#x2F;cint&quot;&gt;CINT&lt;&#x2F;a&gt;. But that adds a lot of dependency code, requires too much fiddling with build systems, still requires writing bindings and aren&#x27;t really &lt;em&gt;easy to use&lt;&#x2F;em&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;On the other hand, creating a kind of C script is not that simple, it requires much more code to achieve something usable than integrating some ready-to-use scripting language. There is a bunch of libraries and tools that can help, like embedding a simple compiler as &lt;a href=&quot;https:&#x2F;&#x2F;bellard.org&#x2F;tcc&#x2F;&quot;&gt;TCC&lt;&#x2F;a&gt; or one complex as &lt;a href=&quot;https:&#x2F;&#x2F;clang.llvm.org&#x2F;docs&#x2F;Tooling.html&quot;&gt;libclang&#x2F;libtooling&lt;&#x2F;a&gt;, or even maybe something that already embedded the compiler for us, as &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;anael-seghezzi&#x2F;CToy&quot;&gt;C-Toy&lt;&#x2F;a&gt; or &lt;a href=&quot;https:&#x2F;&#x2F;root.cern.ch&#x2F;cint&quot;&gt;CINT&lt;&#x2F;a&gt;. But that adds a lot of dependency code, requires too much fiddling with build systems, still requires writing bindings and aren&#x27;t really &lt;em&gt;easy to use&lt;&#x2F;em&gt;.&lt;&#x2F;p&gt;
 &lt;p&gt;The other option would be doing hot-reloading of the runtime code as we change it. Even if this may appear complex, it is at least not as complex as to write a simple language. One downside is that opposed to scripts, this area does not have much public content in both articles and source code forms. Luckily enough, this idea fits with my concept of hobby stuff and is doable in my free time.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;hot-reloading&quot;&gt;Hot Reloading&lt;&#x2F;h3&gt;
-&lt;p&gt;One very known solution is &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;RuntimeCompiledCPlusPlus&#x2F;RuntimeCompiledCPlusPlus&quot;&gt;RuntimeCompiledCPlusPlus (RCC++)&lt;&#x2F;a&gt;, other than that, there is nothing else &lt;strong&gt;ready-to-use&lt;&#x2F;strong&gt; even if this is a somewhat common practice privately. So first, lets thanks &lt;a href=&quot;https:&#x2F;&#x2F;www.enkisoftware.com&#x2F;about#doug&quot;&gt;Doug Binks&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;www.enkisoftware.com&quot;&gt;enkisoftware&lt;&#x2F;a&gt; for publishing RCC++ with an open source license, this is a much required improvement over the situation.&lt;&#x2F;p&gt;
-&lt;p&gt;RCC++ is a full featured solution, and this comes with its own amount of complexity. On my case, I didn&#x27;t need all features it offers, but I strongly recommend evaluating it when looking for a solution, as each one has its pros and cons. To know more about its design and usage, I recommend reading &lt;a href=&quot;http:&#x2F;&#x2F;runtimecompiledcplusplus.blogspot.ca&#x2F;2016&#x2F;04&#x2F;runtime-compiled-c-article-available.html&quot;&gt;this article&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;One very known solution is &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;RuntimeCompiledCPlusPlus&#x2F;RuntimeCompiledCPlusPlus&quot;&gt;RuntimeCompiledCPlusPlus (RCC++)&lt;&#x2F;a&gt;, other than that, there is nothing else &lt;strong&gt;ready-to-use&lt;&#x2F;strong&gt; even if this is a somewhat common practice privately. So first, let&#x27;s thanks &lt;a href=&quot;https:&#x2F;&#x2F;www.enkisoftware.com&#x2F;about#doug&quot;&gt;Doug Binks&lt;&#x2F;a&gt; and &lt;a href=&quot;https:&#x2F;&#x2F;www.enkisoftware.com&quot;&gt;enkisoftware&lt;&#x2F;a&gt; for publishing RCC++ with an open source license, this is a much required improvement over the situation.&lt;&#x2F;p&gt;
+&lt;p&gt;RCC++ is a full featured solution, and this comes with its own amount of complexity. I didn&#x27;t need all features it offers, but I strongly recommend evaluating it when looking for a solution, as each one has its pros and cons. To know more about its design and usage, I recommend reading &lt;a href=&quot;http:&#x2F;&#x2F;runtimecompiledcplusplus.blogspot.ca&#x2F;2016&#x2F;04&#x2F;runtime-compiled-c-article-available.html&quot;&gt;this article&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
 &lt;p&gt;Another good thing about RCC++ is that it has listing of some &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;RuntimeCompiledCPlusPlus&#x2F;RuntimeCompiledCPlusPlus&#x2F;wiki&#x2F;Alternatives&quot;&gt;alternatives&lt;&#x2F;a&gt; solutions on code hot-reloading, including some nice posts by people that use it for actual development like &lt;a href=&quot;http:&#x2F;&#x2F;ourmachinery.com&#x2F;post&#x2F;dll-hot-reloading-in-theory-and-practice&#x2F;&quot;&gt;this post&lt;&#x2F;a&gt; from &lt;a href=&quot;http:&#x2F;&#x2F;ourmachinery.com&#x2F;&quot;&gt;Our Machinery&lt;&#x2F;a&gt;. Sadly, none of the projects with source code seems ready to use, as they look more like experimentation projects and most of them if not all, don&#x27;t have multi platform support or are simple barely usable at all.&lt;&#x2F;p&gt;
 &lt;p&gt;So, I decided to write one that I hope to be simple but also usable by anyone:&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;cr-h-the-c-reloader&quot;&gt;cr.h: the c reloader&lt;&#x2F;h2&gt;
@@ -380,11 +426,11 @@ The first four points are related to user experience and the last one is a minim
 &lt;p&gt;Being simple and reusable comes with not being too intrusive and having a simple public API. If anyone other than me decide to use it, it should not require learning a lot of details of how it works nor requiring deep changes in existing code. But also, not requiring complex changes to existing building system or scripts to do some magic in the background.&lt;&#x2F;p&gt;
 &lt;h3 id=&quot;overview-and-usage&quot;&gt;Overview and Usage&lt;&#x2F;h3&gt;
 &lt;p&gt;Before implementing &lt;code&gt;cr.h&lt;&#x2F;code&gt;, I read everything I could find about how people deal with this and what the most frequent problems and issues. I will try to explain how my implementation differ from others and how I&#x27;ve solved some of the more common issues.&lt;&#x2F;p&gt;
-&lt;p&gt;The core of the system is really basic and do not differ from most of the home grown solutions. The idea is to split the code into a thin host application executable and the core of the program into a dynamically loadable binary (shared object or dll) guest.&lt;&#x2F;p&gt;
+&lt;p&gt;The core of the system is really basic and does not differ from most of the home grown solutions. The idea is to split the code into a thin host application executable and the core of the program into a dynamically loadable binary (shared object or dll) guest.&lt;&#x2F;p&gt;
 &lt;p&gt;The less the host needs to know the better and easier it becomes. Ideally it should just be able to load the binary, monitor for new updates, unload the current one saving any required state then loading the new up-to-date binary and passing over the saved state, repeating the process until terminated by the user.&lt;&#x2F;p&gt;
 &lt;p&gt;The usage is really simple, the very first thing is to initialize the system with &lt;code&gt;cr_plugin_init&lt;&#x2F;code&gt;, a &lt;code&gt;cr_plugin&lt;&#x2F;code&gt; context and the fullpath to the loadable object (ie. a .so or .dll). Once initialized, the main function &lt;code&gt;cr_plugin_update&lt;&#x2F;code&gt; must be frequently called, as it will call the real application and it will deal with all the reloading and monitoring stuff. Finally, when the application wants to exit, &lt;code&gt;cr_plugin_close&lt;&#x2F;code&gt; will do all the required cleanup. This is all the public API when using &lt;code&gt;cr.h&lt;&#x2F;code&gt;.&lt;&#x2F;p&gt;
 &lt;p&gt;The &lt;code&gt;cr_plugin&lt;&#x2F;code&gt; context contains some internal private stuff, but also some information useful to the application itself. One is the &lt;code&gt;version&lt;&#x2F;code&gt; field, a value incremented each time a reload is successful or decremented in case of a rollback. Rollbacks may happen when a crash or an issue is detected, the system will try to safely unload the problematic binary and reload a previous working one. In case of rollback, a &lt;code&gt;failure&lt;&#x2F;code&gt; code will be set in the plugin context and the new loaded binary may use this information to give some useful feedback or dealing with it in an appropriate fashion for the application.&lt;&#x2F;p&gt;
-&lt;p&gt;Once up and running, each time the loadable binary is rebuilt, &lt;code&gt;cr.h&lt;&#x2F;code&gt; will trigger a reload as it is monitoring for file changes based on the file time stamp. Each time an update, a load or an unload happens, &lt;code&gt;cr.h&lt;&#x2F;code&gt; will pass the info down to the application by using the &lt;code&gt;cr_op&lt;&#x2F;code&gt; operation flag: &lt;code&gt;CR_LOAD&lt;&#x2F;code&gt;, &lt;code&gt;CR_STEP&lt;&#x2F;code&gt; or &lt;code&gt;CR_UNLOAD&lt;&#x2F;code&gt;. For example, in case of unload the application may be able to intercept and deal with something before the binary is fully unloaded (like saving some internal state).&lt;&#x2F;p&gt;
+&lt;p&gt;Once up and running, each time the loadable binary is rebuilt, &lt;code&gt;cr.h&lt;&#x2F;code&gt; will trigger a reload as it is monitoring for file changes based on the file time stamp. Each time there is an update, a load or an unload happens, &lt;code&gt;cr.h&lt;&#x2F;code&gt; will pass the info down to the application by using the &lt;code&gt;cr_op&lt;&#x2F;code&gt; operation flag: &lt;code&gt;CR_LOAD&lt;&#x2F;code&gt;, &lt;code&gt;CR_STEP&lt;&#x2F;code&gt; or &lt;code&gt;CR_UNLOAD&lt;&#x2F;code&gt;. For example, in case of unload the application may be able to intercept and deal with something before the binary is fully unloaded (like saving some internal state).&lt;&#x2F;p&gt;
 &lt;p&gt;This is everything needed to live code reload using &lt;code&gt;cr.h&lt;&#x2F;code&gt;!&lt;&#x2F;p&gt;
 &lt;p&gt;However, how does &lt;code&gt;cr.h&lt;&#x2F;code&gt; deal with the issues cited over the other articles about hot-reloading? How to manage state between reloads? What about the common PDB locking that people frequently have on windows? &lt;code&gt;cr.h&lt;&#x2F;code&gt; tries to solve these problems without any workaround or tricks with build systems.&lt;&#x2F;p&gt;
 &lt;h4 id=&quot;problem-pdb-lock&quot;&gt;Problem: PDB Lock&lt;&#x2F;h4&gt;
@@ -398,15 +444,15 @@ The first four points are related to user experience and the last one is a minim
 &lt;p&gt;While live coding, the chances to introduce problems are high as we get into a faster development flow. So if we can avoid crashing due to erroneous code, it will help keeping with this faster flow. Hence, &lt;code&gt;cr.h&lt;&#x2F;code&gt; tries to be helpful and to detect crashes and safely continuing the execution from a previous working version. This system is not unbreakable as at the end we are dealing with C&#x2F;C++ and there are just too many ways to shoot yourself.&lt;&#x2F;p&gt;
 &lt;p&gt;In practice, &lt;code&gt;cr.h&lt;&#x2F;code&gt; tries to emulate the debugger here too. On windows it will use &lt;a href=&quot;https:&#x2F;&#x2F;msdn.microsoft.com&#x2F;en-us&#x2F;library&#x2F;windows&#x2F;desktop&#x2F;ms680657(v=vs.85).aspx&quot;&gt;structured exception handling&lt;&#x2F;a&gt; to detect some common problems as illegal instruction, access violation and some others. In which case, &lt;code&gt;cr.h&lt;&#x2F;code&gt; will catch it and try to unload the problematic binary and revert back to the previous working one, effectively doing a rollback.
 Over Linux, the same happens but it is managed using the OS signal handlers.&lt;&#x2F;p&gt;
-&lt;p&gt;All this enables a seamsly development flow that is pleasing to use.&lt;&#x2F;p&gt;
+&lt;p&gt;All this enables a seamless development flow that is pleasing to use.&lt;&#x2F;p&gt;
 &lt;h4 id=&quot;problem-state-transfer&quot;&gt;Problem: State Transfer&lt;&#x2F;h4&gt;
-&lt;p&gt;A very common way to keep state between reload is to use the heap and pass pointers to objects so the host can hand it over the next reload. This requires that the plugin instances share the same allocator, it may be managed by the host or via a common crt (dynamic crt on MSVC). One limitation of this approach is with global and local static states.&lt;&#x2F;p&gt;
+&lt;p&gt;A very common way to keep state between reloads is to use the heap and pass pointers to objects so the host can pass it to the next reload. This requires that the plugin instances share the same allocator, it may be managed by the host or via a common crt (dynamic crt on MSVC). One limitation of this approach is with global and local static states.&lt;&#x2F;p&gt;
 &lt;p&gt;For the first case, using the heap model the user may decide to manage its own states by filling a struct with pointers to objects and handing it over so &lt;code&gt;cr.h&lt;&#x2F;code&gt; can hold it between reloads using the &lt;code&gt;userdata&lt;&#x2F;code&gt; pointer in the &lt;code&gt;cr_plugin&lt;&#x2F;code&gt; context. Other than the same allocator being required, care should be taken with destructors called during unload.&lt;&#x2F;p&gt;
 &lt;p&gt;The second case is when dealing with static state (both global and local), it would be really annoying and highly error prone to do it by hand like copying over to the heap and restoring (and dealing with a lot of issues this may cause). In this situation, &lt;code&gt;cr.h&lt;&#x2F;code&gt; will magically do all the hard work with all necessary static data tagged with a macro &lt;code&gt;CR_STATE&lt;&#x2F;code&gt;. These states will get saved and copied over to the newly loaded instance and everything will just work.. most of the time. The catch here is that depending on how much your binary changes, things may not work as we&#x27;re dealing with opaque memory copying and addresses that may change.&lt;&#x2F;p&gt;
 &lt;p&gt;Here some things to be aware when using &lt;code&gt;CR_STATE&lt;&#x2F;code&gt;:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;Do not save objects that have pointers to anything that is not in the heap;&lt;&#x2F;li&gt;
-&lt;li&gt;Do not save objects that have non trivial constructors and destructors, they may or may not work;&lt;&#x2F;li&gt;
+&lt;li&gt;Do not save objects that have non-trivial constructors and destructors, they may or may not work;&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;br&#x2F;&gt;
 All this is subject to change as I&#x27;ll be hardening it while using in my projects. I have some more ideas in the back of my mind on how to improve all this by using more debug info, but not sure if it is worth the effort. Enough yak shaving.
@@ -428,21 +474,33 @@ All this is subject to change as I&#x27;ll be hardening it while using in my pro
 Total: 22h (5 weeks, ~4h&#x2F;week)
 &lt;h3 id=&quot;feedback&quot;&gt;Feedback&lt;&#x2F;h3&gt;
 &lt;p&gt;Please, post corrections and suggestions about this post by opening an issue &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;fungos&#x2F;fungos.github.io&#x2F;issues&#x2F;&quot;&gt;here&lt;&#x2F;a&gt;. Any help&#x2F;improvement is appreciated.&lt;&#x2F;p&gt;
-</description>
-      </item>
-      <item>
-          <title>Setting Up a Rust Environment on Windows</title>
-          <pubDate>Sat, 12 Aug 2017 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://fungos.github.io/rust-windows-vscode/</link>
-          <guid>https://fungos.github.io/rust-windows-vscode/</guid>
-          <description xml:base="https://fungos.github.io/rust-windows-vscode/">&lt;p&gt;When I talk about Rust, one question that comes the most is about tooling and debugging. Online this can be seen a lot, mainly about debugging on Windows.&lt;&#x2F;p&gt;
-&lt;p&gt;So I&#x27;ve decided to write a little guide mostly to practice my written English and bootstrap this blog, but also to document the current steps needed to set a good Windows Rust environment.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>Setting Up a Rust Environment on Windows</title>
+        <published>2017-08-12T00:00:00+00:00</published>
+        <updated>2017-08-12T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://fungos.github.io/rust-windows-vscode/"/>
+        <id>https://fungos.github.io/rust-windows-vscode/</id>
+        
+        <content type="html" xml:base="https://fungos.github.io/rust-windows-vscode/">&lt;p&gt;&lt;em&gt;2025-05 NOTE: This is a very old post. Since then, many improvements have been made, mainly with rust-analyzer becoming the state-of-the-art analyzer replacing RLS. However, this information is still useful. Some links have been updated.&lt;&#x2F;em&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;When I talk about Rust, one question that comes the most is about tooling and debugging. Online this is frequently observed mainly when discussions are about debugging specifically on Windows.&lt;&#x2F;p&gt;
+&lt;p&gt;Which then I&#x27;ve used as an excuse to write this guide to practice my written English and bootstrap this blog, but also to document the current steps needed to set a good Windows Rust environment.&lt;&#x2F;p&gt;
 &lt;p&gt;Be warned that it may miss some details or be too superficial for some people.&lt;&#x2F;p&gt;
 &lt;p&gt;The setup described here is the one I&#x27;ve been using Rust on Windows (and approximately equivalent on GNU&#x2F;Linux) for some time and I believe it to be the ideal setup for myself, at least for the moment.&lt;&#x2F;p&gt;
 &lt;p&gt;I also believe that this setup is already better than current C or C++ (take it with a grain of salt anyway), first because of Cargo, but also due the recent improvements with &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;rust-lang-nursery&#x2F;rls&quot;&gt;Rust Language Server (RLS)&lt;&#x2F;a&gt; and in part due to Rust use of LLVM and the compatibility with C ABI, it can piggyback on C&#x2F;C++ tools like GDB, Valgrind, profilers and lots more.&lt;&#x2F;p&gt;
-&lt;p&gt;This makes setting up projects, developing and debugging a breeze if compared to C&#x2F;C++, even if compared with Visual Studio and Visual Assist. Only Debugging is not as clean as debugging C code, its more like an equivalent of debugging a heavy STL C++ code base and some people may find this hard.&lt;&#x2F;p&gt;
-&lt;p&gt;I hope this may be helpfull in some way to these getting started with Rust on Windows.&lt;&#x2F;p&gt;
+&lt;p&gt;This simplifies project setup, development, and debugging if compared to C&#x2F;C++, even if compared with Visual Studio and Visual Assist. Only Debugging is not as clean as debugging C code, its more like an equivalent of debugging a heavy STL C++ code base and some people may find this hard.&lt;&#x2F;p&gt;
+&lt;p&gt;I hope this may be helpful in some way to these getting started with Rust on Windows.&lt;&#x2F;p&gt;
 &lt;blockquote&gt;
 &lt;p&gt;Note: My background is with C and C++, so I tend to compare things with these languages and probably use terminology from this background.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
@@ -451,7 +509,7 @@ Total: 22h (5 weeks, ~4h&#x2F;week)
 &lt;p&gt;This can be achieved in two ways:&lt;&#x2F;p&gt;
 &lt;ul&gt;
 &lt;li&gt;Having a Visual Studio C++ installation, or;&lt;&#x2F;li&gt;
-&lt;li&gt;Installing the smaller &lt;a href=&quot;http:&#x2F;&#x2F;landinghub.visualstudio.com&#x2F;visual-cpp-build-tools&quot;&gt;Visual C++ Build Tools&lt;&#x2F;a&gt; for a standalone toolchain;&lt;&#x2F;li&gt;
+&lt;li&gt;Installing the smaller &lt;a href=&quot;https:&#x2F;&#x2F;visualstudio.microsoft.com&#x2F;downloads&#x2F;#build-tools-for-visual-studio-2022&quot;&gt;Visual C++ Build Tools&lt;&#x2F;a&gt; for a standalone toolchain;&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
 &lt;h2 id=&quot;rustup&quot;&gt;Rustup&lt;&#x2F;h2&gt;
 &lt;p&gt;Rustup is the responsible for managing Rust compilers, Cargo, documentation, and so on. This tool is the entry point for a complete Rust environment and as Cargo, is a central part of Rust tooling.&lt;&#x2F;p&gt;
@@ -459,14 +517,14 @@ Total: 22h (5 weeks, ~4h&#x2F;week)
 &lt;p&gt;Note: To avoid any confusion with older Rust installations, if you&#x27;d already tried Rust before without Rustup, I suggest to uninstall everything (Rust, Cargo and anything related).&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;p&gt;Installing Rustup is straightforward, download it &lt;a href=&quot;https:&#x2F;&#x2F;www.rustup.rs&#x2F;&quot;&gt;here&lt;&#x2F;a&gt; and then run it. A console window will launch as shown here:&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;1&#x2F;rustup-console.png&quot; alt=&quot;rustup-init.exe&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;rustup-console.png&quot; alt=&quot;rustup-init.exe&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;Then go with the default installation (option 1). As shown in the screenshot, it will install a stable Rust for MSVC ABI.&lt;&#x2F;p&gt;
 &lt;p&gt;Or by command line:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;cmd&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-cmd &quot;&gt;&lt;code class=&quot;language-cmd&quot; data-lang=&quot;cmd&quot;&gt;&lt;span&gt;&amp;gt; rustup-init.exe -y
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;h3 id=&quot;rust-toolchain&quot;&gt;Rust Toolchain&lt;&#x2F;h3&gt;
 &lt;p&gt;With Rustup installed, most of the toolchain management is done in the command line with the Rustup command. Getting used to it will surely help in the future.&lt;&#x2F;p&gt;
-&lt;p&gt;First, lets update everything to be sure (required if it is not a fresh install):&lt;&#x2F;p&gt;
+&lt;p&gt;First, let&#x27;s update everything to be sure (required if it is not a fresh install):&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;cmd&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-cmd &quot;&gt;&lt;code class=&quot;language-cmd&quot; data-lang=&quot;cmd&quot;&gt;&lt;span&gt;&amp;gt; rustup update
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;p&gt;Then, adding the nightly version of the compiler for trying experimental features and to be able to compile an useful tool (Clippy):&lt;&#x2F;p&gt;
@@ -498,7 +556,7 @@ The source and documentation will be used by analysis component to feed RLS with
 &lt;p&gt;But rustfmt is in active development and the recommended way is by using the nightly version:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;cmd&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-cmd &quot;&gt;&lt;code class=&quot;language-cmd&quot; data-lang=&quot;cmd&quot;&gt;&lt;span&gt;&amp;gt; rustup run nightly cargo install rustfmt-nightly
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
-&lt;p&gt;Now, formating code should be done by issuing the command bellow, indicating it uses the nightly toolchain otherwise and error loading its dependencies will happen:&lt;&#x2F;p&gt;
+&lt;p&gt;Now, formatting code should be done by issuing the command below, indicating it uses the nightly toolchain otherwise and error loading its dependencies will happen:&lt;&#x2F;p&gt;
 &lt;pre data-lang=&quot;cmd&quot; style=&quot;background-color:#2b303b;color:#c0c5ce;&quot; class=&quot;language-cmd &quot;&gt;&lt;code class=&quot;language-cmd&quot; data-lang=&quot;cmd&quot;&gt;&lt;span&gt;&amp;gt; cargo +nightly fmt
 &lt;&#x2F;span&gt;&lt;&#x2F;code&gt;&lt;&#x2F;pre&gt;
 &lt;h3 id=&quot;clippy&quot;&gt;Clippy&lt;&#x2F;h3&gt;
@@ -552,8 +610,8 @@ The source and documentation will be used by analysis component to feed RLS with
 &lt;h2 id=&quot;debugging&quot;&gt;Debugging&lt;&#x2F;h2&gt;
 &lt;p&gt;Now that everything is in place, the last thing is configuring a Rust project to be debugged.&lt;&#x2F;p&gt;
 &lt;p&gt;Create a debug configuration by going to the &lt;code&gt;(1) Debug Panel&lt;&#x2F;code&gt;, then clicking on the &lt;code&gt;(2) Debug Configuration Dropdown&lt;&#x2F;code&gt; and then select &lt;code&gt;(3) C++ (Windows)&lt;&#x2F;code&gt; option as shown below:&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;1&#x2F;vscode-debug-cfg.png#center&quot; alt=&quot;debug&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
-&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;1&#x2F;vscode-debug-msvc.png#center&quot; alt=&quot;debug&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;vscode-debug-cfg.png#center&quot; alt=&quot;debug&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
+&lt;p&gt;&lt;img src=&quot;&#x2F;images&#x2F;vscode-debug-msvc.png#center&quot; alt=&quot;debug&quot; &#x2F;&gt;&lt;&#x2F;p&gt;
 &lt;p&gt;This will open a new file in the editor, called &lt;code&gt;launch.json&lt;&#x2F;code&gt; where all launch settings are managed.&lt;&#x2F;p&gt;
 &lt;p&gt;The initial contents of the file aren&#x27;t good because VSCode does not know details about the loaded Rust project (and I don&#x27;t believe extensions can do anything here to help with it, at least for the current version), so a little tweak is required.&lt;&#x2F;p&gt;
 &lt;p&gt;The current file should look as this:&lt;&#x2F;p&gt;
@@ -616,29 +674,40 @@ The source and documentation will be used by analysis component to feed RLS with
 &lt;p&gt;Note: I&#x27;m not a PS guy, so do not take this for a solution.&lt;&#x2F;p&gt;
 &lt;&#x2F;blockquote&gt;
 &lt;h2 id=&quot;feedback&quot;&gt;Feedback&lt;&#x2F;h2&gt;
-&lt;p&gt;Help me improving this text by submitting fixes for wrong wording&#x2F;phrasing or typos in &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;fungos&#x2F;fungos.github.io&#x2F;issues&quot;&gt;this repo issue tracker&lt;&#x2F;a&gt; or by commenting on twitter or elsewhere!&lt;&#x2F;p&gt;
+&lt;p&gt;Help me improving this text by submitting fixes for wrong wording&#x2F;phrasing or typos in &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;fungos&#x2F;fungos.github.io&#x2F;issues&quot;&gt;this repo issue tracker&lt;&#x2F;a&gt; or by commenting on &lt;del&gt;twitter&lt;&#x2F;del&gt; or elsewhere!&lt;&#x2F;p&gt;
 &lt;h2 id=&quot;updates&quot;&gt;Updates&lt;&#x2F;h2&gt;
 &lt;ul&gt;
 &lt;li&gt;Fixed script to consider the fresh VSCode 64bits. Thanks @colemickens (Reddit).&lt;&#x2F;li&gt;
 &lt;li&gt;Fixed missing analysis component and rustfmt-nightly on text and script. Thanks @dodheim (Reddit).&lt;&#x2F;li&gt;
 &lt;li&gt;Added more information about how to add a natvis file into &lt;code&gt;launch.json&lt;&#x2F;code&gt; and mention that soon it will not be required, as it will be automatically embedded onto PDB files.&lt;&#x2F;li&gt;
 &lt;li&gt;Add information and fix typo. Closes &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;fungos&#x2F;fungos.github.io&#x2F;issues&#x2F;1&quot;&gt;issue #1&lt;&#x2F;a&gt; by @TheCycoONE (Github).&lt;&#x2F;li&gt;
-&lt;li&gt;Update rustup rls component name to rls-preivew. Closes &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;fungos&#x2F;fungos.github.io&#x2F;issues&#x2F;2&quot;&gt;issue #2&lt;&#x2F;a&gt; by @cbordeman  (Github).&lt;&#x2F;li&gt;
+&lt;li&gt;Update rustup rls component name to rls-prevew. Closes &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;fungos&#x2F;fungos.github.io&#x2F;issues&#x2F;2&quot;&gt;issue #2&lt;&#x2F;a&gt; by @cbordeman  (Github).&lt;&#x2F;li&gt;
 &lt;&#x2F;ul&gt;
-</description>
-      </item>
-      <item>
-          <title>About Me</title>
-          <pubDate>Fri, 11 Aug 2017 00:00:00 +0000</pubDate>
-          <author>Unknown</author>
-          <link>https://fungos.github.io/about/</link>
-          <guid>https://fungos.github.io/about/</guid>
-          <description xml:base="https://fungos.github.io/about/">&lt;p&gt;Hi, my name is Danny Angelo Carminati Grein and I live in Québec City.&lt;&#x2F;p&gt;
-&lt;p&gt;I&#x27;m currently a Senior Technology Programmer at &lt;a href=&quot;http:&#x2F;&#x2F;beenox.com&#x2F;&quot;&gt;Beenox Inc.&lt;&#x2F;a&gt;&#x2F;Activision developing AAA games, you can find a bit more about my professional background over my &lt;a href=&quot;https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;dannygrein&quot;&gt;LinkedIn profile&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
-&lt;p&gt;I&#x27;m no writter, but I&#x27;m trying to get out of my confort zone, consider it before anything else.&lt;&#x2F;p&gt;
+</content>
+        
+    </entry>
+    <entry xml:lang="en">
+        <title>About Me</title>
+        <published>2017-08-11T00:00:00+00:00</published>
+        <updated>2017-08-11T00:00:00+00:00</updated>
+        
+        <author>
+          <name>
+            
+              Unknown
+            
+          </name>
+        </author>
+        
+        <link rel="alternate" type="text/html" href="https://fungos.github.io/about/"/>
+        <id>https://fungos.github.io/about/</id>
+        
+        <content type="html" xml:base="https://fungos.github.io/about/">&lt;p&gt;Hi, my name is Danny Angelo Carminati Grein and I live in Québec City.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;m currently a Associate Principal Engineer at Activision&#x2F;Microsoft developing AAA games, you can find a bit more about my professional background over my &lt;a href=&quot;https:&#x2F;&#x2F;www.linkedin.com&#x2F;in&#x2F;dannygrein&quot;&gt;LinkedIn profile&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
+&lt;p&gt;I&#x27;m not a writter, but I&#x27;m trying to get out of my confort zone, consider it before anything else.&lt;&#x2F;p&gt;
 &lt;p&gt;This is a personal blog and as such the opinions expressed here represent my own and not those of my employer. My opinions may generally be biased or simple wrong.&lt;&#x2F;p&gt;
 &lt;p&gt;This blog is built with &lt;a href=&quot;https:&#x2F;&#x2F;getzola.org&#x2F;&quot;&gt;Zola&lt;&#x2F;a&gt; and is based on the theme &lt;a href=&quot;https:&#x2F;&#x2F;github.com&#x2F;insipx&#x2F;Ergo&quot;&gt;Ergo&lt;&#x2F;a&gt;.&lt;&#x2F;p&gt;
-</description>
-      </item>
-    </channel>
-</rss>
+</content>
+        
+    </entry>
+</feed>
